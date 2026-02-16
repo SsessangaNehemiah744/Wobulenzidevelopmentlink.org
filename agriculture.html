@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agriculture | Wobulenzi DevelopmentLink</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-green: #2ecc71;
+            --dark-green: #27ae60;
+            --primary-blue: #3498db;
+            --dark-blue: #2980b9;
+            --white: #ffffff;
+            --black: #1a1a1a;
+            --gray: #f4f4f4;
+            --text-color: #333;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Open Sans', sans-serif; color: var(--text-color); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; font-weight: 700; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- UTILITIES --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section-title { text-align: center; margin-bottom: 60px; font-size: 2.5rem; color: var(--black); position: relative; }
+        .section-title::after { content: ''; display: block; width: 80px; height: 4px; background: linear-gradient(to right, var(--primary-green), var(--primary-blue)); margin: 15px auto 0; }
+
+        .btn { display: inline-block; padding: 12px 30px; border-radius: 50px; font-weight: 600; text-transform: uppercase; cursor: pointer; transition: var(--transition); border: none; }
+        .btn-primary { background-color: var(--primary-green); color: var(--white); }
+        .btn-primary:hover { background-color: var(--dark-green); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(46, 204, 113, 0.3); }
+        .btn-secondary { background-color: var(--primary-blue); color: var(--white); }
+        .btn-secondary:hover { background-color: var(--dark-blue); transform: translateY(-3px); }
+        .btn-outline-white { border: 1px solid var(--white); color: var(--white); background: transparent; }
+        .btn-outline-white:hover { background: var(--white); color: var(--black); }
+
+        /* --- NAVIGATION --- */
+        header { position: fixed; width: 100%; z-index: 1000; top: 0; transition: all 0.3s ease; background: transparent; padding: 20px 0; }
+        header.header-scrolled { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); padding: 10px 0; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.8rem; font-weight: 800; color: var(--white); letter-spacing: -0.5px; transition: color 0.3s; }
+        header.header-scrolled .logo { color: #003366; }
+        .logo span { color: var(--primary-green); }
+        .nav-links { display: flex; gap: 40px; margin-left: auto; margin-right: 40px; }
+        .nav-links a { font-weight: 600; font-size: 1rem; color: var(--white); transition: var(--transition); }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary-green); }
+        header.header-scrolled .nav-links a { color: #333; }
+        header.header-scrolled .nav-links a:hover { color: var(--primary-green); }
+        .nav-actions { display: flex; align-items: center; gap: 20px; }
+        .search-icon { font-size: 1.2rem; color: var(--white); cursor: pointer; transition: color 0.3s; }
+        header.header-scrolled .search-icon { color: #333; }
+        .hamburger { display: none; font-size: 1.5rem; cursor: pointer; color: var(--white); transition: color 0.3s; }
+        header.header-scrolled .hamburger { color: #333; }
+        .donate-nav-btn { background-color: var(--primary-green); color: var(--white) !important; padding: 12px 35px; border-radius: 50px; font-weight: 700; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .donate-nav-btn:hover { background-color: var(--dark-green); transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.15); }
+
+        /* --- DROPDOWN NAVIGATION --- */
+        .nav-links li { position: relative; padding: 10px 0; }
+        .dropdown-menu { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(10px); background-color: var(--white); box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-radius: 8px; min-width: 220px; opacity: 0; visibility: hidden; transition: all 0.3s ease; padding: 10px 0; z-index: 1000; text-align: left; }
+        .dropdown-menu::before { content: ''; position: absolute; top: -6px; left: 50%; transform: translateX(-50%); border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 6px solid var(--white); }
+        .nav-links li:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+        .dropdown-menu li { margin: 0; padding: 0; display: block; }
+        .dropdown-menu a { display: block; padding: 12px 20px; color: var(--text-color) !important; font-size: 0.95rem; font-weight: 500; white-space: nowrap; transition: background 0.2s; }
+        .dropdown-menu a:hover { background-color: #f9fafb; color: var(--primary-green) !important; padding-left: 25px; }
+        .nav-links a i { margin-left: 5px; font-size: 0.8rem; transition: transform 0.3s; }
+        .nav-links li:hover > a i { transform: rotate(180deg); }
+
+        /* --- PAGE HERO --- */
+        .page-hero { height: 50vh; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white); }
+        .page-hero h1 { font-size: 3.5rem; margin-bottom: 10px; }
+        .page-hero p { font-size: 1.2rem; opacity: 0.9; max-width: 700px; margin: 0 auto; }
+
+        /* --- CONTENT SECTION --- */
+        .content-section { padding: 80px 0; background-color: var(--white); }
+        .content-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .content-text h2 { font-size: 2.5rem; margin-bottom: 20px; color: var(--black); }
+        .content-text p { margin-bottom: 20px; color: #555; }
+        .content-img img { width: 100%; border-radius: 15px; box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #111827; /* A deep, professional navy blue */
+            color: #9ca3af; /* Lighter gray for text */
+            padding: 80px 0 0;
+        }
+        .footer-top {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            padding-bottom: 60px;
+            border-bottom: 1px solid #374151; /* Darker gray border */
+        }
+        .footer-col .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .footer-col .footer-logo span {
+            color: var(--primary-green);
+        }
+        .footer-col p {
+            margin-bottom: 20px;
+            max-width: 300px;
+        }
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: #374151;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        .social-icon:hover {
+            background: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+        .footer-col h4 {
+            color: var(--white);
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            position: relative;
+        }
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 30px;
+            height: 2px;
+            background-color: var(--primary-green);
+        }
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+        .footer-col ul li a {
+            color: #9ca3af;
+            transition: var(--transition);
+        }
+        .footer-col ul li a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+        .footer-newsletter-form {
+            display: flex;
+            margin-top: 10px;
+            border-radius: 50px;
+            background: #374151;
+            padding: 5px;
+        }
+        .footer-newsletter-form input {
+            background: transparent;
+            border: none;
+            padding: 10px 15px;
+            color: var(--white);
+            width: 100%;
+            outline: none;
+        }
+        .footer-newsletter-form button {
+            background: var(--primary-blue);
+            border: none;
+            color: var(--white);
+            padding: 0 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+        .footer-newsletter-form button:hover {
+            background: var(--dark-blue);
+        }
+        .copyright {
+            text-align: center;
+            padding: 30px 0;
+            color: #6b7280; /* Even lighter gray */
+        }
+
+        /* --- CHAT WIDGET --- */
+        .chat-widget { position: fixed; bottom: 20px; right: 20px; z-index: 3000; }
+        .chat-btn { width: 60px; height: 60px; background-color: #00457C; color: var(--white); border-radius: 50%; border: none; font-size: 1.5rem; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.2); transition: var(--transition); display: flex; align-items: center; justify-content: center; }
+        .chat-btn:hover { transform: scale(1.1); background-color: var(--dark-green); }
+        .chat-popup { position: absolute; bottom: 80px; right: 0; width: 320px; background-color: var(--white); border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); overflow: hidden; opacity: 0; transform: translateY(20px) scale(0.9); pointer-events: none; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform-origin: bottom right; }
+        .chat-popup.active { opacity: 1; transform: translateY(0) scale(1); pointer-events: all; }
+        .chat-header { background-color: var(--primary-blue); color: var(--white); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .chat-header h3 { font-size: 1rem; margin: 0; }
+        .close-chat { cursor: pointer; font-size: 1.2rem; }
+        .chat-body { padding: 20px; height: -y: auto; background-color: #f9f9f9; }
+        .bot-msg { background-color: #e1e1e1; padding: 10px 15px; border-radius: 15px 15px 15px 0; display: inline-block; max-width: 85%; font-size: 0.9rem; color: var(--text-color); line-height: 1.4; }
+        .chat-footer { padding: 15px; border-top: 1px solid #eee; display: flex; gap: 10px; background: var(--white); }
+        .chat-footer input { flex: 1; padding: 10px 15px; border: 1px solid #ddd; border-radius: 20px; outline: none; font-family: inherit; }
+        .chat-footer button { background: none; border: none; color: var(--primary-green); font-size: 1.2rem; cursor: pointer; }
+        .chat-greeting { background-color: #001f3f; color: var(--white); padding: 30px 20px; text-align: center; }
+        .chat-greeting .emoji { font-size: 3rem; display: block; margin-bottom: 10px; }
+        .chat-greeting p { font-size: 1.1rem; font-weight: 600; margin: 0; }
+
+        @media (max-width: 700px) {
+            .nav-links { position: absolute; top: 100%; left: 0; width: 100%; height: auto; max-height: 0; overflow: hidden; background-color: var(--white); flex-direction: row; flex-wrap: wrap; justify-content: center; transition: max-height 0.4s ease, padding 0.4s ease; box-shadow: 0 10px 20px rgba(0,0,0,0.1); margin: 0; padding: 0; z-index: 999; gap: 15px; }
+            .nav-links.active { max-height: 600px; overflow-y: auto; padding: 20px; }
+            .nav-links li { width: 100%; text-align: center; padding: 0; }
+            .nav-links > li > a { display: block; padding: 15px 0; width: 100%; }
+            .nav-links a { color: var(--text-color); font-size: 1rem; margin: 0; }
+            header.header-scrolled .nav-links a { color: var(--text-color); }
+            .hamburger { display: block; z-index: 1000; position: relative; }
+            .dropdown-menu { position: static; transform: none; box-shadow: none; background: #f9fafb; display: none; width: 100%; padding: 0; opacity: 1; visibility: visible; }
+            .dropdown-menu::before { display: none; }
+            .nav-links li:hover .dropdown-menu { display: block; transform: none; }
+            .dropdown-menu a { padding: 10px; text-align: center; }
+        }
+        .nav-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 998;
+            opacity: 0; visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+        body.nav-open .nav-overlay { opacity: 1; visibility: visible; }
+        body.nav-open { overflow: hidden; }
+    </style>
+</head>
+<body>
+    <style>
+        .logo { display: flex; align-items: center; gap: 10px; }
+        .footer-logo { display: flex; align-items: center; gap: 10px; }
+    </style>
+    <div class="nav-overlay" onclick="toggleMenu()"></div>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo"><img src="images/logo.png" alt="Logo" style="height: 40px;"> Wobulenzi<span>DevelopmentLink</span></div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="#">About Us <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="index.html#mission">Our Mission</a></li>
+                            <li><a href="board-of-governors.html">Board of Governors</a></li>
+                            <li><a href="financials.html">Financials</a></li>
+                            <li><a href="faq.html">FAQ</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#">What We Do <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="agriculture.html">Agriculture</a></li>
+                            <li><a href="health.html">Health Outreach</a></li>
+                            <li><a href="upskilling.html">Youth Upskilling</a></li>
+                            <li><a href="stories.html">Success Stories</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="nav-actions">
+                    <div class="hamburger" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+                    <i class="fas fa-search search-icon"></i>
+                    <a href="#" class="donate-nav-btn">Donate</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-hero" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');">
+        <div class="container">
+            <h1>Sustainable Agriculture</h1>
+            <p>Empowering rural communities with modern farming techniques to ensure food security and economic growth.</p>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+            <div class="content-grid">
+                <div class="content-text">
+                    <h2>Cultivating a Better Future</h2>
+                    <p>Our agriculture program focuses on teaching farmers sustainable practices that increase yield while protecting the environment. We provide seeds, tools, and training on crop rotation, irrigation, and soil health.</p>
+                    <p>By moving away from subsistence farming to modern agricultural methods, families can produce enough food for themselves and sell the surplus, creating a steady stream of income.</p>
+                </div>
+                <div class="content-img">
+                    <img src="https://images.unsplash.com/photo-1595846519845-68e298c2edd8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Agriculture">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-col">
+                    <p>Empowering communities through health, agriculture, and skills since 2015.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>What We Do</h4>
+                    <ul>
+                        <li><a href="agriculture.html">Agriculture</a></li>
+                        <li><a href="health.html">Health Outreach</a></li>
+                        <li><a href="upskilling.html">Youth Upskilling</a></li>
+                        <li><a href="stories.html">Success Stories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>About Us</h4>
+                    <ul>
+                        <li><a href="manifesto.html">Our Manifesto</a></li>
+                        <li><a href="board-of-governors.html">Board of Governors</a></li>
+                        <li><a href="financials.html">Financial Reports</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Stay Updated</h4>
+                    <p>Subscribe to our newsletter to get the latest news and updates.</p>
+                    <form class="footer-newsletter-form">
+                        <input type="email" placeholder="Your email address">
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 Wobulenzi DevelopmentLink. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="chat-widget">
+        <button id="chatBtn" class="chat-btn"><i class="fas fa-comments"></i></button>
+        <div id="chatPopup" class="chat-popup">
+            <div class="chat-header"><h3>Wobulenzi DevelopmentLink Assistant</h3><span class="close-chat" onclick="toggleChat()">&times;</span></div>
+            <div class="chat-greeting"><p>Hello there! 👋<br>How can we help?</p><span>We usually reply in a few minutes.</span></div>
+            <div class="chat-body"><div class="bot-msg">Welcome to Wobulenzi DevelopmentLink. Ask us about donations, volunteering, or our programs!</div></div>
+            <div class="chat-footer"><input type="text" placeholder="Type a message..."><button><i class="fas fa-paper-plane"></i></button></div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            const hamburger = document.querySelector('.hamburger');
+            const body = document.body;
+            if (!navLinks || !hamburger) return;
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+            body.classList.toggle('nav-open');
+            const icon = hamburger.querySelector('i');
+            if (navLinks.classList.contains('active')) { icon.classList.remove('fa-bars'); icon.classList.add('fa-times'); } 
+            else { icon.classList.remove('fa-times'); icon.classList.add('fa-bars'); }
+        }
+    </script>
+</body>
+</html>
+```
+
+### 2. Update `index.html`
+
+I will verify that the Agriculture pillar card in `index.html` is correctly linked to `agriculture.html`. Based on the provided context, it seems it is already linked, but I will double-check and ensure the link is correct.
+
+```diff
+            <h2 class="section-title reveal">Our Three Pillars</h2>
+            <div class="pillars-grid">
+                <!-- Pillar 1: Agriculture -->
+                <a href="agriculture.html" class="pillar-card green reveal">
+                    <div class="icon-box bg-green"><i class="fas fa-seedling"></i></div>
+                    <h3>Agriculture</h3>
+                    <p>Teaching sustainable farming techniques to ensure food security and economic independence for rural communities.</p>
